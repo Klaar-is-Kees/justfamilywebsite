@@ -22,7 +22,7 @@
     min-height: 100svh;
     max-width: 480px;
     margin: 0 auto;
-    padding: 32px 20px;
+    padding: 32px 16px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -31,12 +31,46 @@
   .invite-logo { height: 64px; width: auto; margin: 0 auto 28px; }
   .invite h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 16px; }
   .invite-text { margin: 0 0 24px; }
-  .invite-open { align-self: center; justify-content: center; min-width: 200px; font-size: 1rem; padding: 14px 32px; }
-  .invite-stores { margin-top: 40px; }
-  .invite-stores p { font-size: 0.95rem; margin: 0 0 16px; }
-  .invite-stores .badge-row { justify-content: center; }
-  .invite-stores img { display: block; height: 40px; width: auto; }
-  .invite-privacy { margin-top: 32px; font-size: 0.85rem; }
+  .invite-step {
+    background: var(--color-bg);
+    border-radius: var(--radius-m);
+    box-shadow: var(--jf-shadow-card);
+    padding: 24px 20px;
+    margin: 0 0 16px;
+  }
+  .invite-step h2 { font-size: 1.2rem; font-weight: 700; line-height: 1.3; margin: 0 0 16px; }
+  .invite-step-num {
+    display: block;
+    width: 32px; height: 32px; line-height: 32px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: var(--color-primary-blue);
+    color: #fff;
+    font-size: 1rem;
+  }
+  .invite-step .badge-row { justify-content: center; }
+  .invite-step .badge-row img { display: block; height: 40px; width: auto; }
+  .invite-open { justify-content: center; width: 100%; max-width: 320px; font-size: 1.1rem; padding: 16px 24px; }
+  .invite-note { font-size: 0.95rem; margin: 12px 0 0; }
+  .invite-fallback { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-light-grey); }
+  .invite-fallback p { font-size: 0.95rem; margin: 0 0 12px; }
+  .invite-copy { justify-content: center; font-family: inherit; color: inherit; font-size: 1rem; padding: 12px 24px; }
+  .invite-copy-input {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 0.85rem;
+    border: 1px solid var(--color-middle-grey);
+    border-radius: var(--radius-s);
+    background: var(--color-off-white);
+  }
+  .invite-copied { font-weight: 700; margin: 12px 0 0; }
+  .invite-copied:empty { margin: 0; }
+  .invite-fallback .invite-hint { margin: 12px 0 0; }
+  .invite-step .invite-text { margin: 0; }
+  .invite-privacy { margin-top: 16px; font-size: 0.85rem; }
 </style>
 </head>
 <body class="bg-off">
@@ -45,15 +79,32 @@
   <h1>Je bent uitgenodigd voor Just Family</h1>
 
   <p class="invite-text" id="invite-intro" hidden>Je partner wil samen met jou het huishouden eerlijk verdelen. Open de uitnodiging in de app om mee te doen.</p>
-  <a class="btn btn-primary invite-open" id="invite-open" hidden>Open in de app</a>
-  <p class="invite-text" id="invite-error" role="alert" hidden>Deze uitnodigingslink is niet compleet. Vraag je partner om de link opnieuw te sturen.</p>
 
-  <section class="invite-stores">
-    <p>Nog geen app? Download Just Family en tik daarna opnieuw op de link in je bericht.</p>
-    <div class="badge-row">
-      <a href="https://apps.apple.com/nl/app/just-family-ai-organizer/id6742998095" target="_blank" rel="noopener noreferrer"><img src="/assets/img/badges/appstore.png" alt="Download in de App Store"></a>
-      <a href="https://play.google.com/store/apps/details?id=com.klaariskees.app" target="_blank" rel="noopener noreferrer"><img class="invite-badge-play" src="/assets/img/badges/googleplay.png?v=2" alt="Ontdek het op Google Play"></a>
+  <section class="invite-step" aria-labelledby="invite-step-1">
+    <h2 id="invite-step-1"><span class="invite-step-num" aria-hidden="true">1</span>Nog geen Just Family? Download de app</h2>
+    <div class="badge-row" data-store-badges>
+      <a href="https://apps.apple.com/nl/app/just-family-ai-organizer/id6742998095" data-store="ios" target="_blank" rel="noopener noreferrer"><img src="/assets/img/badges/appstore.png" alt="Download in de App Store"></a>
+      <a href="https://play.google.com/store/apps/details?id=com.klaariskees.app&amp;hl=nl" data-store="android" target="_blank" rel="noopener noreferrer"><img src="/assets/img/badges/googleplay.png?v=2" alt="Ontdek het op Google Play"></a>
     </div>
+  </section>
+
+  <section class="invite-step" aria-labelledby="invite-step-2">
+    <h2 id="invite-step-2"><span class="invite-step-num" aria-hidden="true">2</span>Heb je de app? Open je uitnodiging</h2>
+
+    <div id="invite-actions" hidden>
+      <a class="btn btn-primary invite-open" id="invite-open">Open in de app</a>
+      <p class="invite-note">Net geïnstalleerd? Kom terug naar deze pagina en tik op Open in de app.</p>
+
+      <div class="invite-fallback">
+        <p>Gebeurt er niets?</p>
+        <button type="button" class="btn btn-outline invite-copy" id="invite-copy">Kopieer uitnodiging</button>
+        <p class="invite-copied" id="invite-copied" role="status" aria-live="polite"></p>
+        <input class="invite-copy-input" id="invite-copy-input" type="text" readonly aria-label="Uitnodiging" hidden>
+        <p class="invite-hint">Open daarna Just Family, kies <strong>Ik ben uitgenodigd</strong> en plak de uitnodiging.</p>
+      </div>
+    </div>
+
+    <p class="invite-text" id="invite-error" role="alert" hidden>Deze uitnodigingslink is niet compleet. Vraag je partner om de link opnieuw te sturen.</p>
   </section>
 
   <p class="invite-privacy"><a href="/privacybeleid.html">Privacybeleid</a></p>
