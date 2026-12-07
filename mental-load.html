@@ -88,10 +88,12 @@
 :root{color-scheme:light;--blue:#5578F6;--ink:#39393A;--yellow:#F9D22D;--green:#095550;--pink:#EB91B7;--orange:#EA5F38;--sky:#71C9E4;--off:#FBFAF3;--line:#E6E6E6;--bg:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);overflow-x:clip}
+:where(body){color:var(--ink);font:17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{color:var(--ink);font:17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .5em;font-weight:800}
 h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.3}
-p{margin:0 0 1em}a{color:var(--ink)}
+main p{margin:0 0 1em}main a{color:var(--ink)}
 .band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1140px;margin:0 auto}.read{max-width:68ch}
 .wrap.read{max-width:1140px}.wrap.read>*{max-width:68ch}.faq .wrap.read>*{max-width:820px}
 :where(.btn){display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px}
@@ -209,7 +211,9 @@ a:focus-visible,:where(.btn):focus-visible,summary:focus-visible{outline:3px sol
 .duo{margin:28px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .duo img{width:100%;height:auto;border-radius:20px;display:block}
 .duo .anim{border-radius:20px}
-.duo figcaption{grid-column:1/-1;font-size:15px;text-align:left}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cols h3{margin-top:0}
+@media(max-width:760px){.cols{grid-template-columns:1fr;gap:8px}}
 @media(max-width:640px){.two{grid-template-columns:1fr}}
 .flow{margin-top:40px;max-width:1140px}
 .flow h3{margin-bottom:14px}
@@ -222,18 +226,21 @@ a:focus-visible,:where(.btn):focus-visible,summary:focus-visible{outline:3px sol
 @media(max-width:760px){.flow ol{grid-template-columns:1fr 1fr;gap:8px}.flow li{border-radius:14px!important;padding-right:18px}.flow li::after{display:none}}
 </style>
 <section class="band" id="wat">
-  <div class="wrap read">
+  <div class="wrap">
     <h2>Wat is mental load?</h2>
+    <div class="cols">
+    <div>
     <p>Mental load is al het denkwerk dat nodig is om een huishouden te laten draaien. Zien dat de schoenen te klein worden. Onthouden dat school om luizenouders vraagt. Weten wanneer de verzekering verlengd moet worden. Je ziet het niet, maar het kost wel energie. En het stopt niet om vijf uur.</p>
     <p>Andere woorden ervoor zijn <strong>mentale last</strong>, <strong>mentale belasting</strong> en <strong>cognitief huishoudelijk werk</strong>. Het Nederlandse kennisinstituut Atria spreekt van de <strong>derde shift</strong>: na betaald werk en het huishouden komt nog het overzicht.</p>
+    </div>
+    <div>
     <h3>Waar komt het begrip vandaan?</h3>
     <p>De Franse sociologe Monique Haicault beschreef de <em>charge mentale</em> al in 1984: de constante spanning van werk en gezin op elkaar afstemmen. Bekend werd het pas in 2017, door de strip <em>Fallait demander</em> (<em>You should’ve asked</em>) van de Franse tekenaar Emma. Daarin zegt een partner goedbedoeld: “Je had het maar moeten vragen.” Maar wie moet vragen, draagt het denkwerk. Wie wacht tot het gevraagd wordt, voert alleen uit.</p>
-  </div>
-  <div class="wrap">
+    </div>
+    </div>
     <figure class="duo">
       <div class="anim" data-anim="assets/lottie/mental-load/dweilen.json"><img src="assets/img/mental-load/mental-load-dweilen.svg" width="1035" height="830" loading="lazy" alt="Illustratie: een man dweilt de vloer, met een emmer sop naast zich"></div>
       <div class="anim" data-anim="assets/lottie/mental-load/was.json"><img src="assets/img/mental-load/mental-load-was.svg" width="1035" height="830" loading="lazy" alt="Illustratie: een vrouw staat bij de wasmachine met een volle wasmand"></div>
-      <figcaption>Het doen zie je. Het denken erachter (wie zag dat de vloer vies was, wie wist dat het wasmiddel op was?) zie je niet.</figcaption>
     </figure>
     <div class="flow" id="vier-stappen">
       <h3>Zo ziet denkwerk eruit, met kerst als voorbeeld</h3>
@@ -398,6 +405,10 @@ a:focus-visible,:where(.btn):focus-visible,summary:focus-visible{outline:3px sol
 .faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:26px;color:var(--blue)}
 .faq details[open] summary::after{content:"–"}
 .faq details p{padding-bottom:16px}
+.faq .wrap.read{max-width:820px;margin:0 auto}
+.faq .wrap.read>*{max-width:none}
+.faq h2{text-align:center;margin-bottom:24px}
+.faq .more{text-align:center;margin-top:24px}
 </style>
 <section class="band faq" id="faq">
   <div class="wrap read">
@@ -410,7 +421,7 @@ a:focus-visible,:where(.btn):focus-visible,summary:focus-visible{outline:3px sol
     <details><summary>Hoe begin ik het gesprek over mental load met mijn partner?</summary><p>Begin bij het overzicht, niet bij de verwijten. Zet samen alle taken op een rij, inclusief het denkwerk, en kijk wie wat doet. Een gezamenlijke lijst maakt het een gesprek over het systeem in plaats van over wie er tekortschiet. De Just Check in de Just-app helpt daarbij.</p></details>
     <details><summary>Ik wil meer doen, maar weet niet waar ik moet beginnen. Wat kan ik doen?</summary><p>Vraag niet “Wat moet ik doen?”, maar “Welk onderdeel neem ik helemaal over?”. Kies één terugkerende taak, zoals de verjaardagen, de schoolapp of de boodschappen, en draag die van begin tot eind: zelf onthouden, zelf plannen, zelf afronden. Zet je eigen herinneringen, of laat Just dat doen. Zo neem je ook het denkwerk over, niet alleen het uitvoeren.</p></details>
     <details><summary>Kun je mental load eerlijk verdelen als jullie niet evenveel uren werken?</summary><p>Ja. Eerlijk verdelen betekent niet altijd 50/50. Het betekent dat de verdeling past bij ieders tijd en voorkeur, en dat jullie er allebei achter staan. Just houdt bij het verdelen rekening met jullie werkuren.</p></details>
-    <p style="margin-top:20px">Vragen over de app, privacy of kosten? Kijk bij de <a href="/faq.html">veelgestelde vragen over Just</a>.</p>
+    <p class="more">Vragen over de app, privacy of kosten? Kijk bij de <a href="/faq.html">veelgestelde vragen over Just</a>.</p>
   </div>
 </section>
 
