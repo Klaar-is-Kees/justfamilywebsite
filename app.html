@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just Family app</title>
+
+<!-- Favicons -->
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/icons/just-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#5578f6">
+
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+  /* Systeemlettertype: deze pagina laadt geen webfonts. */
+  :root { --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .invite {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 32px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+  .invite-logo { height: 64px; width: auto; margin: 0 auto 28px; }
+  .invite h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 16px; }
+  .invite-text { margin: 0 0 24px; }
+  .invite-step {
+    background: var(--color-bg);
+    border-radius: var(--radius-m);
+    box-shadow: var(--jf-shadow-card);
+    padding: 24px 20px;
+    margin: 0 0 16px;
+  }
+  .app-step-label {
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary-blue);
+  }
+  .invite-step .badge-row { justify-content: center; }
+  .invite-step .badge-row img { display: block; height: 40px; width: auto; }
+  .invite-open { justify-content: center; width: 100%; max-width: 320px; font-size: 1.1rem; padding: 16px 24px; }
+  .invite-note { font-size: 0.95rem; margin: 12px 0 0; }
+  .app-have-app { font-size: 0.95rem; margin: 20px 0 8px; }
+  .app-open-secondary { justify-content: center; width: 100%; max-width: 320px; font-size: 1rem; padding: 12px 24px; color: inherit; }
+  .invite-fallback { margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--color-light-grey); }
+  .invite-fallback p { font-size: 0.95rem; margin: 0 0 12px; }
+  .app-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .invite-copy { justify-content: center; font-family: inherit; color: inherit; font-size: 1rem; padding: 12px 24px; }
+  .invite-copy-input {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 0.85rem;
+    border: 1px solid var(--color-middle-grey);
+    border-radius: var(--radius-s);
+    background: var(--color-off-white);
+    text-align: center;
+  }
+  .invite-copied { font-weight: 700; margin: 12px 0 0; }
+  .invite-copied:empty { margin: 0; }
+  .invite-fallback .invite-hint { margin: 12px 0 0; }
+  .invite-fallback .app-smallprint { font-size: 0.85rem; margin: 16px 0 0; }
+  .invite-privacy { margin-top: 16px; font-size: 0.85rem; }
+</style>
+</head>
+<body class="bg-off">
+<main class="invite">
+  <img class="invite-logo" src="/assets/img/logo/justfamily-logo.png" alt="Just family">
+  <h1 id="app-title">Download de app</h1>
+
+  <p class="invite-text" id="app-intro" hidden>In de app zet je het straks in één tik in jullie week.</p>
+
+  <!-- iPhone / iPad -->
+  <div id="app-ios" hidden>
+    <section class="invite-step">
+      <p class="app-step-label">Stap 1</p>
+      <div class="badge-row">
+        <a href="https://apps.apple.com/nl/app/just-family-ai-organizer/id6742998095" target="_blank" rel="noopener noreferrer"><img src="/assets/img/badges/appstore.png" alt="Download in de App Store"></a>
+      </div>
+    </section>
+    <section class="invite-step">
+      <p class="app-step-label">Stap 2 · na het installeren</p>
+      <a class="btn btn-primary invite-open" data-open-app href="klaariskees://">Open Just Family</a>
+      <p class="invite-note" data-with-code hidden>Net geïnstalleerd? Kom terug naar deze pagina en tik op Open Just Family.</p>
+    </section>
+  </div>
+
+  <!-- Android -->
+  <div id="app-android" hidden>
+    <section class="invite-step">
+      <p class="app-step-label">Één stap</p>
+      <div class="badge-row">
+        <a href="https://play.google.com/store/apps/details?id=com.klaariskees.app&amp;hl=nl" data-play-link target="_blank" rel="noopener noreferrer"><img src="/assets/img/badges/googleplay.png?v=2" alt="Ontdek het op Google Play"></a>
+      </div>
+      <p class="app-have-app">Heb je de app al?</p>
+      <a class="btn btn-outline app-open-secondary" data-open-app href="klaariskees://">Open Just Family</a>
+    </section>
+  </div>
+
+  <!-- Computer of onbekend toestel (ook zonder JavaScript) -->
+  <div id="app-desktop">
+    <section class="invite-step">
+      <div class="badge-row">
+        <a href="https://apps.apple.com/nl/app/just-family-ai-organizer/id6742998095" target="_blank" rel="noopener noreferrer"><img src="/assets/img/badges/appstore.png" alt="Download in de App Store"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.klaariskees.app&amp;hl=nl" data-play-link target="_blank" rel="noopener noreferrer"><img src="/assets/img/badges/googleplay.png?v=2" alt="Ontdek het op Google Play"></a>
+      </div>
+      <p class="invite-note">Open deze link op je telefoon.</p>
+    </section>
+  </div>
+
+  <!-- Alleen op een telefoon, alleen met een geldige code -->
+  <section class="invite-fallback" id="app-fallback" hidden>
+    <p>Werkt de knop niet? Je code: <strong class="app-code" id="app-code"></strong></p>
+    <button type="button" class="btn btn-outline invite-copy" id="app-copy">Kopieer</button>
+    <p class="invite-copied" id="app-copied" role="status" aria-live="polite"></p>
+    <input class="invite-copy-input" id="app-copy-input" type="text" readonly aria-label="Je code" hidden>
+    <p class="invite-hint">Open Just Family, kies <strong>Uitgenodigd? Doe mee</strong> en plak de code.</p>
+    <p class="app-smallprint">Je code bevat geen naam of nummer. Hij werkt één keer en blijft 30 dagen geldig.</p>
+  </section>
+
+  <p class="invite-privacy"><a href="/privacybeleid.html">Privacybeleid</a></p>
+</main>
+<script src="/assets/js/app-handoff.js"></script>
+</body>
+</html>
